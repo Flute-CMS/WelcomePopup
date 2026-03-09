@@ -1,0 +1,229 @@
+// Base styles
+.welcome-popup {
+    position: fixed;
+    inset: 0;
+    z-index: $welcome-popup-z-index;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-md);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition), visibility var(--transition);
+
+    &--visible {
+        opacity: 1;
+        visibility: visible;
+
+        .welcome-popup__card {
+            transform: scale(1) translateY(0);
+        }
+    }
+}
+
+.welcome-popup__backdrop {
+    position: absolute;
+    inset: 0;
+    background: $welcome-popup-backdrop-color;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.welcome-popup__card {
+    position: relative;
+    width: 100%;
+    max-width: $welcome-popup-card-max-width;
+    background: var(--secondary);
+    border: 1px solid var(--transp-2);
+    border-radius: $welcome-popup-card-radius;
+    overflow: hidden;
+    box-shadow: var(--shadow-medium);
+    transform: scale(0.95) translateY(1rem);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.welcome-popup__glow {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    transition: background 0.7s ease;
+
+    &--top {
+        top: -80px;
+        right: -80px;
+    }
+
+    &--bottom {
+        bottom: -80px;
+        left: -80px;
+    }
+
+    &--center {
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: -32px;
+        width: 120px;
+        height: 120px;
+        filter: blur(50px);
+    }
+}
+
+.welcome-popup__content {
+    position: relative;
+    z-index: 10;
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    min-height: $welcome-popup-card-height;
+    transition: opacity 0.15s ease;
+
+    &--animating {
+        opacity: 0.5;
+    }
+
+    &--info {
+        align-items: center;
+        text-align: center;
+        min-height: auto;
+        padding: var(--space-lg);
+    }
+}
+
+.welcome-popup__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-xl);
+}
+
+.welcome-popup__icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: var(--transp-1);
+    border: 1px solid var(--transp-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.5s ease;
+    font-size: 20px;
+
+    &-big {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+    }
+
+    &--info {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        margin-bottom: var(--space-lg);
+        box-shadow: var(--shadow-medium);
+    }
+}
+
+.welcome-popup__icon {
+    font-size: 24px;
+    transition: color 0.5s ease;
+
+    &-big {
+        font-size: 50px;
+    }
+}
+
+.welcome-popup__close {
+    padding: var(--space-xs);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-500);
+    transition: color var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border05);
+
+    &:hover {
+        color: var(--text);
+        background: var(--transp-1);
+    }
+
+    &--info {
+        position: absolute;
+        top: var(--space-md);
+        right: var(--space-md);
+    }
+}
+
+.welcome-popup__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    &--info {
+        flex: 0;
+        margin-bottom: var(--space-lg);
+
+        p {
+            font-size: var(--p-small);
+            color: var(--text-500);
+            line-height: 1.6;
+        }
+    }
+}
+
+.welcome-popup__title {
+    font-size: var(--h3);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: var(--space-md);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+
+    &--info {
+        font-size: var(--h5);
+        margin-bottom: var(--space-xs);
+    }
+}
+
+.welcome-popup__description {
+    font-size: var(--p);
+    color: var(--text-500);
+    line-height: 1.6;
+}
+
+.welcome-popup__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-xl);
+}
+
+.welcome-popup__dots {
+    display: flex;
+    gap: var(--space-xs);
+}
+
+.welcome-popup__dot {
+    height: 6px;
+    width: 6px;
+    border-radius: 3px;
+    background: var(--transp-3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+        background: var(--text-600);
+    }
+
+    &--active {
+        width: 24px;
+        background: var(--text);
+    }
+}

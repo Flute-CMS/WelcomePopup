@@ -1,0 +1,66 @@
+// Responsive styles
+@media (max-width: 480px) {
+    .welcome-popup {
+        padding: var(--space-xs);
+    }
+
+    .welcome-popup__card {
+        border-radius: 24px;
+    }
+
+    .welcome-popup__content {
+        padding: var(--space-lg);
+        min-height: 380px;
+
+        &--info {
+            min-height: auto;
+            padding: var(--space-md);
+        }
+    }
+
+    .welcome-popup__title {
+        font-size: var(--h4);
+
+        &--info {
+            font-size: var(--h6);
+        }
+    }
+
+    .welcome-popup__description {
+        font-size: var(--p-small);
+    }
+
+    .welcome-popup__icon-wrapper {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+
+        &--info {
+            width: 56px;
+            height: 56px;
+        }
+    }
+
+    .welcome-popup__icon {
+        font-size: 20px;
+    }
+
+    .welcome-popup__footer {
+        flex-direction: column-reverse;
+        gap: var(--space-md);
+    }
+
+    .welcome-popup__btn {
+        width: 100%;
+        justify-content: center;
+
+        &--next {
+            width: 100%;
+        }
+    }
+
+    .welcome-popup__dots {
+        justify-content: center;
+        width: 100%;
+    }
+}

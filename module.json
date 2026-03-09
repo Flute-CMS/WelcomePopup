@@ -1,0 +1,14 @@
+{
+    "name": "WelcomePopup",
+    "version": "1.0.0",
+    "description": "Welcome popup module with steps and info modes",
+    "authors": [
+        "Flames"
+    ],
+    "providers": [
+        "Flute\\Modules\\WelcomePopup\\Providers\\WelcomePopupProvider"
+    ],
+    "dependencies": {
+        "modules": {}
+    }
+}
